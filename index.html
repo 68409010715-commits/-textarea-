@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Textarea Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        form {
+            width: 400px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            resize: vertical; /* ปรับขนาดได้เฉพาะแนวตั้ง */
+        }
+
+        button {
+            padding: 8px 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>แบบฟอร์มแสดงความคิดเห็น</h2>
+
+    <form onsubmit="showComment(); return false;">
+        <label for="comment">ความคิดเห็น:</label>
+        <textarea id="comment" placeholder="พิมพ์ความคิดเห็นของคุณที่นี่..." required></textarea>
+
+        <button type="submit">ส่งความคิดเห็น</button>
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+        function showComment() {
+            const text = document.getElementById("comment").value;
+            document.getElementById("result").innerHTML =
+                "ความคิดเห็นของคุณ: " + text;
+        }
+    </script>
+
+</body>
+</html>
